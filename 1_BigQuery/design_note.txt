@@ -1,0 +1,7 @@
+BigQuery Design Note – PayNest
+
+1. The transactions table is partitioned by `DATE(txn_ts)` to reduce data scanned when queries filter by transaction date.
+2. The table is clustered by `merchant_id` to improve query efficiency for merchant-level analysis.
+3. A query filtering by both a date range and merchant ID can benefit from partition pruning and clustering.
+4. For a dataset with one billion rows, I would retain date partitioning and merchant clustering, use incremental data loads, and monitor query performance and bytes scanned.
+5. This design balances query efficiency and storage organisation while supporting PayNest's transaction and merchant analysis.
