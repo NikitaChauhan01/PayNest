@@ -1,0 +1,9 @@
+issue,found_by,rule,before,after,rows_affected,gmv_effect
+Standardised transaction text fields,Step 3.5 spelling and consistency profile,"Trim spaces; standardise status, bank, mode, city, category and KYC values",40135,40135,0,0.0
+Standardised merchant text fields,Step 3.5 spelling and consistency profile,"Trim spaces; standardise city, category and KYC values",601,601,0,0.0
+Removed repeated transaction IDs,Step 3.4 duplicate transaction ID profile,Keep the first occurrence of each txn_id,40135,40015,120,0.0
+Excluded test merchant M9999,Step 3.6 merchant investigation,Remove transactions belonging to TEST MERCHANT M9999,40015,40000,15,15.0
+Excluded transactions above UPI limit,Step 3.6 amount profiling and UPI rule,Remove transactions with amount greater than ₹100000,40000,39995,5,1184440.0
+Removed duplicate settlement merchant-month pairs,Step 3.4 settlement duplicate investigation,Repeated pairs had identical settled_amount; keep first record per merchant_id and month,6600,6588,12,0.0
+Excluded test merchant from merchant master,Step 3.6 merchant investigation,Remove TEST MERCHANT M9999 from merchant master,601,600,1,0.0
+Merchant-month records without matching settlement data,Outer merge indicator during merchant-month creation,"Retain unmatched merchant-months, use 0 as a calculation placeholder for settled_amount, and preserve a missing-settlement flag. Do not treat these as confirmed settlement discrepancies.",6697,6697,0,0.0

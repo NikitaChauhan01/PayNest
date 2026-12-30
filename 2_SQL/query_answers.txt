@@ -1,0 +1,38 @@
+
+SQL Extract Row Counts
+
+1. Transaction Extract (extract_txn.csv): 40,135 rows
+2. Settlement Extract (extract_settle.csv): 6,600 rows
+
+Total transaction records extracted: 40,135
+Total settlement records extracted: 6,600
+
+
+
+
+Q1 – Failure Rate by Payment Mode
+
+Collect has the highest failure rate at 5.70%, followed by Intent at 5.66% and QR at 5.66%.
+
+The failure rates are very close, with a difference of only 0.04 percentage points between the highest and lowest modes. Therefore, payment failures are not heavily concentrated in one payment mode.
+
+
+
+
+Q2 – Month-on-Month Change in Failed Amount
+
+October 2025 had the largest increase in failed transaction amount, rising by ₹1,02,234.00 compared with September 2025. The failed amount increased from ₹2,25,659.69 in September to ₹3,27,893.69 in October.
+
+
+
+
+Q3 – Merchant-Months Far Below Category Average
+
+Result: 869 merchant-months.
+
+A merchant-month is counted when its success rate is at least 10 percentage points below the average success rate of its category in the same month.
+
+Exclusions:
+1. TEST MERCHANT was excluded because it is not a real business.
+2. Transactions with merchant IDs that did not match the merchant master table were excluded from this analysis through the INNER JOIN.
+
